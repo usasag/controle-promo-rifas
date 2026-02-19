@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --udv-primary: 26 95 42;
+    --udv-secondary: 45 143 71;
+    --udv-accent: 255 215 0;
+    --udv-dark: 13 51 24;
+  }
+
+  body {
+    @apply antialiased;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-medium 
+           transition-all duration-200 focus-visible:outline-none 
+           focus-visible:ring-2 focus-visible:ring-offset-2 
+           disabled:pointer-events-none disabled:opacity-50
+           cursor-pointer select-none;
+  }
+  
+  .btn-primary {
+    @apply btn text-white hover:opacity-90 active:scale-[0.98] shadow-sm;
+    background-color: rgb(var(--udv-primary));
+  }
+  
+  .btn-secondary {
+    @apply btn bg-gray-100 text-gray-900 hover:bg-gray-200 active:scale-[0.98];
+  }
+  
+  .btn-destructive {
+    @apply btn bg-red-500 text-white hover:bg-red-600 active:scale-[0.98] shadow-sm;
+  }
+  
+  .btn-outline {
+    @apply btn border bg-transparent hover:bg-white/10 active:scale-[0.98];
+  }
+  
+  .btn-ghost {
+    @apply btn hover:bg-gray-100 active:scale-[0.98];
+  }
+  
+  .btn-sm {
+    @apply h-9 rounded-md px-3 text-sm;
+  }
+  
+  .btn-lg {
+    @apply h-11 rounded-md px-8 text-base;
+  }
+  
+  .input {
+    @apply flex h-10 w-full rounded-md border border-gray-300 bg-white px-3 py-2 
+           text-sm placeholder:text-gray-400 
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 
+           focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50
+           transition-colors duration-200;
+  }
+  
+  .label {
+    @apply text-sm font-medium leading-none text-gray-700
+           peer-disabled:cursor-not-allowed peer-disabled:opacity-70;
+  }
+  
+  .card {
+    @apply rounded-lg border border-gray-200 bg-white shadow-sm;
+  }
+  
+  .badge {
+    @apply inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold 
+           transition-colors;
+  }
+  
+  .badge-default {
+    @apply badge border-transparent bg-green-600 text-white;
+  }
+  
+  .badge-secondary {
+    @apply badge border-transparent bg-gray-100 text-gray-800;
+  }
+  
+  .badge-destructive {
+    @apply badge border-transparent bg-red-100 text-red-800;
+  }
+  
+  .badge-outline {
+    @apply badge text-gray-700;
+  }
+}
+
+.bg-udv-primary { background-color: rgb(var(--udv-primary)); }
+.bg-udv-secondary { background-color: rgb(var(--udv-secondary)); }
+.bg-udv-accent { background-color: rgb(var(--udv-accent)); }
+.bg-udv-dark { background-color: rgb(var(--udv-dark)); }
+
+.text-udv-dark { color: rgb(var(--udv-dark)); }
+.text-udv-primary { color: rgb(var(--udv-primary)); }
+
+.from-udv-dark { --tw-gradient-from: rgb(var(--udv-dark)) var(--tw-gradient-from-position); }
+.to-udv-primary { --tw-gradient-to: rgb(var(--udv-primary)) var(--tw-gradient-to-position); }
+
+.team-desapego { @apply bg-purple-500; }
+.team-justica { @apply bg-blue-500; }
+.team-bondade { @apply bg-green-500; }
+.team-amor { @apply bg-pink-500; }
+.team-sabedoria { @apply bg-amber-500; }
+.team-verdade { @apply bg-indigo-500; }
+
+.status-pending { @apply bg-yellow-100 text-yellow-800 border-yellow-200; }
+.status-confirmed { @apply bg-green-100 text-green-800 border-green-200; }
+.status-cancelled { @apply bg-red-100 text-red-800 border-red-200; }

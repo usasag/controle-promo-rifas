@@ -1,0 +1,36 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - NEXT_PUBLIC_SUPABASE_URL=${NEXT_PUBLIC_SUPABASE_URL}
+      - NEXT_PUBLIC_SUPABASE_ANON_KEY=${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+      - SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY}
+      - NEXT_PUBLIC_APP_URL=${NEXT_PUBLIC_APP_URL:-http://localhost:3001}
+      - WHATSAPP_BOT_URL=http://whatsapp-bot:3001
+    depends_on:
+      - whatsapp-bot
+    restart: unless-stopped
+
+  whatsapp-bot:
+    build:
+      context: ./whatsapp-bot
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - APP_URL=http://app:3001
+      - SUPABASE_URL=${NEXT_PUBLIC_SUPABASE_URL}
+      - SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY}
+      - WHATSAPP_GROUP_ID=${WHATSAPP_GROUP_ID}
+    volumes:
+      - whatsapp-session:/app/.wwebjs_auth
+    restart: unless-stopped
+    # WhatsApp Web requires a display for QR code scanning
+    # For production, use headless mode with pre-authenticated session
+
+volumes:
+  whatsapp-session:
